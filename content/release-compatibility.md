@@ -8,13 +8,13 @@ This page records the verified release history and compatibility matrix. Only re
 
 | Ecosystem release | Release date | Core | Public website | Docs | Legal site | Legal policy set |
 | --- | --- | --- | --- | --- | --- | --- |
-| `2027.01.02` (current) | 2027-01-02 | 2.4.1 (2.4.0, 2.3.0 and 2.2.0 earlier the same day) | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |
+| `2027.01.02` (current) | 2027-01-02 | 2.4.2 (2.4.1, 2.4.0, 2.3.0 and 2.2.0 earlier the same day) | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |
 | `2026.12.27` | 2026-12-27 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |
 | `2026.12.25` | 2026-12-25 | 2.0.0 | 2.0.0 | 2.0.0 | 1.0.0 | 1.0 (independent) |
 
 ### What belongs together
 
-- **Ecosystem release `2027.01.02`** — deploy Core `2.4.1` (which supersedes `2.4.0`, `2.3.0` and `2.2.0`) with Public Website `2.1.0`, Docs `2.1.0` and Legal Site `2.1.0` (Legal policy set `2.1.0`). Only Core changed in this release; the other three projects are unchanged and stay compatible.
+- **Ecosystem release `2027.01.02`** — deploy Core `2.4.2` (which supersedes `2.4.1`, `2.4.0`, `2.3.0` and `2.2.0`) with Public Website `2.1.0`, Docs `2.1.0` and Legal Site `2.1.0` (Legal policy set `2.1.0`). Only Core changed in this release; the other three projects are unchanged and stay compatible.
 - **Ecosystem release `2026.12.27`** — deploy Core `2.1.0`, Public Website `2.1.0`, Docs `2.1.0` and Legal Site `2.1.0`. All four software versions and the displayed Legal policy set version are aligned at `2.1.0`; legal policies remain drafts pending qualified legal review.
 - **Ecosystem release `2026.12.25`** — previous verified release: Core `2.0.0`, Public Website `2.0.0`, Docs `2.0.0`, Legal Site `1.0.0` and Legal policy set `1.0`.
 - Each project updates independently; a fix to one project does not force a version bump in the other three. When two projects change together, they share a new ecosystem release identifier documented in this matrix.
@@ -30,6 +30,7 @@ This page records the verified release history and compatibility matrix. Only re
 
 ### Ecosystem `2027.01.02` — 2027-01-02
 
+- **Core 2.4.2** — on localhost only, root and admin sign in without multi-factor and passwords need only 6 characters; LAN addresses, custom hostnames, production and staging keep the full policy and multi-factor; compiled styles, the analytics script and the QR library now change the build identifier so returning browsers no longer keep stale copies.
 - **Core 2.4.1** — the Core interface is light-only: no theme switcher, stored appearance cookie, dark stylesheet or OS-preference switching remains, and stale or hostile theme cookies cannot change the rendered light theme; configured deployment origins (`appBaseUrl` or canonical `OXYFIT_SITE_URL` / `APP_URL`) resolve and safely bind a blank default tenant host (including during safe repair) without trusting `HTTP_HOST`, overwriting a non-empty mapping, displacing another tenant or weakening `demo.oxyfit.app` exclusivity; malformed, reserved and unconfigured hosts still return `400 — Unrecognized host`.
 - **Core 2.4.0** — the setup wizard no longer asks for a platform ROOT password (ROOT is provisioned from `OXYFIT_ROOT_PASSWORD` or a one-time password and must change it at first sign-in); on MySQL/MariaDB the installer stores a dedicated least-privilege application database account instead of the administrator login; clean reset enforces the full password policy; static files are cached so a returning sign-in transfers about 0.6 MB instead of 11 MB; QR, screenshot and PDF libraries load on demand; parallel sign-ins on SQLite no longer fail with "database is locked"; a compact sidebar rail by default; Light, Dark and System appearance (superseded in 2.4.1).
 - **Core 2.3.0** — glass design layer on the official brand tokens, with tables, forms and money kept solid and fallbacks for reduced transparency, reduced motion and forced colours; role home no longer scrolls sideways on phones; 31 tenant and date indexes for audit, finance, payment, ticket and messaging lists; a read-only database integrity report; actions no longer report success when the server refused; no invented `HQ` branch or 100% email success rate; unused helpers removed; branded emails no longer wait on DNS for footer and legal links.
@@ -52,6 +53,7 @@ This page records the verified release history and compatibility matrix. Only re
 
 ## Upgrade and migration requirements
 
+- **2.4.2:** no schema or data changes. The relaxed localhost rules never apply off loopback or under `OXYFIT_ENV=production`/`staging`, and are not written to the stored password policy.
 - **2.4.1:** no schema or data changes. The interface is light-only. An existing blank default tenant mapping is resolved and bound from the explicitly configured deployment origin (`appBaseUrl` or canonical `OXYFIT_SITE_URL` / `APP_URL`, or safe repair) on the next request; another tenant's mapping is never overwritten, existing non-empty mappings are preserved, and unconfigured hosts still return `400`.
 - **2.4.0:** no schema or data changes. Existing installations keep their `config/database.php` account; the least-privilege application account is created only by a new MySQL/MariaDB installation. To move an existing install to a dedicated account, create it with the privileges listed in `includes/db_accounts.php` and update `config/database.php`.
 - **2.3.0:** index-only. 31 secondary indexes are added by the normal schema sync on the first request after the upgrade (and by the deployment engine's baseline sync). No table, column or row changes; unchanged accounts keep their `updatedAt`.
